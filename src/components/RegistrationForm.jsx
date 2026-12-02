@@ -206,6 +206,9 @@ export default function RegistrationForm({ idPrefix = 'reg', title, subtitle }) 
           email: fields.email,
           phone,
           offerName: OFFER_NAME,
+          // Full URL of the page the form was submitted from (homepage,
+          // contact page, sign-up page, or any page with the final CTA).
+          offerWebsite: window.location.href,
         }),
       })
       if (!res.ok) throw new Error(`Request failed (${res.status})`)
