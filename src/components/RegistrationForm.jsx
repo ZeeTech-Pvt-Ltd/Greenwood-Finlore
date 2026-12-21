@@ -200,15 +200,18 @@ export default function RegistrationForm({ idPrefix = 'reg', title, subtitle }) 
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        // Lead format required by the endpoint:
+        // custom1 = website URL, custom2 = specific page URL,
+        // custom3 = campaign flag.
         body: JSON.stringify({
+          email: fields.email,
           firstName: fields.firstName,
           lastName: fields.lastName,
-          email: fields.email,
           phone,
           offerName: OFFER_NAME,
-          // Full URL of the page the form was submitted from (homepage,
-          // contact page, sign-up page, or any page with the final CTA).
-          offerWebsite: window.location.href,
+          custom1: window.location.origin,
+          custom2: window.location.href,
+          custom3: 'a',
         }),
       })
       if (!res.ok) throw new Error(`Request failed (${res.status})`)
