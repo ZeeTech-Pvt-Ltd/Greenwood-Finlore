@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import Icon from '../components/Icon'
 import Calculator from '../components/Calculator'
 import { ChartLineArt } from '../components/Art'
@@ -30,9 +29,9 @@ export default function ForestBand() {
                 </li>
               ))}
             </ul>
-            <Link className="btn btn--gold btn--lg" href="/sign-up" data-reveal>
+            <a className="btn btn--gold btn--lg" href="https://vectorai360.com" data-reveal>
               Create Your Free Account
-            </Link>
+            </a>
           </div>
 
           <div className="forest__calc" data-reveal>
